@@ -1,0 +1,30 @@
+{
+  "id": "data-table",
+  "title": "Data Table",
+  "category": "data",
+  "description": "Gallery-based data table with a sticky header row, zebra striping and row selection.",
+  "tags": ["table", "gallery", "grid"],
+  "version": "2.1.0",
+  "author": "PowerKit Team",
+  "updated": "2026-07-01",
+  "dependencies": ["Power Apps modern controls", "A tabular data source"],
+  "preview": "preview.svg",
+  "assets": [
+    { "file": "assets.zip", "label": "Component bundle (YAML + docs)", "size": "3 KB", "type": "zip" },
+    { "file": "code.yaml", "label": "YAML source only", "size": "3 KB", "type": "yaml" }
+  ],
+  "faq": [
+    {
+      "q": "How do I point it at my data?",
+      "a": "Set galRows.Items to your table (e.g. a SharePoint list or Dataverse table) and update each label's ThisItem.<column> reference."
+    },
+    {
+      "q": "How does row selection work?",
+      "a": "Clicking a row runs Set(gblSelectedRow, ThisItem). The row fill reads gblSelectedRow to highlight the active record."
+    },
+    {
+      "q": "Can I add more columns?",
+      "a": "Yes — duplicate one header label and one row label, adjust the X positions, and keep both widths in sync."
+    }
+  ]
+}

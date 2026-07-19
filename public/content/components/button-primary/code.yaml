@@ -1,0 +1,26 @@
+# PowerKit · Primary Button v1.1.0
+- btnPrimary:
+    Control: Classic/Button@2.2.0
+    Properties:
+      Text: ="Get started"
+      Fill: =RGBA(0, 119, 182, 1)
+      HoverFill: =RGBA(0, 180, 216, 1)
+      PressedFill: =RGBA(3, 4, 94, 1)
+      DisabledFill: =RGBA(202, 240, 248, 1)
+      Color: =RGBA(255, 255, 255, 1)
+      HoverColor: =RGBA(255, 255, 255, 1)
+      PressedColor: =RGBA(255, 255, 255, 1)
+      DisabledColor: =RGBA(92, 108, 140, 1)
+      BorderStyle: =BorderStyle.None
+      FocusedBorderColor: =RGBA(0, 180, 216, 1)
+      FocusedBorderThickness: =3
+      Font: =Font.'Segoe UI'
+      FontWeight: =FontWeight.Semibold
+      Size: =15
+      Height: =48
+      Width: =180
+      RadiusBottomLeft: =12
+      RadiusBottomRight: =12
+      RadiusTopLeft: =12
+      RadiusTopRight: =12
+      OnSelect: =Notify("Primary action triggered", NotificationType.Success)

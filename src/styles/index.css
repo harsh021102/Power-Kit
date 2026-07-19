@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   PowerKit design tokens.
+   Every color used in the app resolves to one of these variables via
+   the semantic Tailwind theme (see tailwind.config.js).
+   Palette: #03045E · #0077B6 · #00B4D8 · #90E0EF · #CAF0F8
+------------------------------------------------------------------- */
+:root {
+  --c-primary: 0 119 182; /* Bright Teal Blue */
+  --c-primary-hover: 2 90 140;
+  --c-on-primary: 255 255 255;
+  --c-secondary: 3 4 94; /* Deep Twilight */
+  --c-accent: 0 180 216; /* Turquoise Surf */
+  --c-background: 248 251 253;
+  --c-surface: 255 255 255;
+  --c-surface-raised: 244 249 252;
+  --c-border: 218 233 241;
+  --c-text: 10 15 60;
+  --c-muted: 92 108 140;
+  --c-danger: 220 38 38;
+  --c-success: 22 163 74;
+}
+
+.dark {
+  --c-primary: 0 180 216; /* Turquoise Surf pops on dark */
+  --c-primary-hover: 72 202 228;
+  --c-on-primary: 3 4 94;
+  --c-secondary: 144 224 239; /* Frosted Blue as secondary ink */
+  --c-accent: 144 224 239;
+  --c-background: 4 6 32;
+  --c-surface: 10 14 48;
+  --c-surface-raised: 16 21 62;
+  --c-border: 32 40 92;
+  --c-text: 231 244 250;
+  --c-muted: 148 166 200;
+  --c-danger: 248 113 113;
+  --c-success: 74 222 128;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-background font-sans text-text antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent/30;
+  }
+
+  /* Accessible focus ring everywhere, only for keyboard navigation. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Decorative brand gradient (raw ramp allowed here only). */
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, #03045e 0%, #0077b6 55%, #00b4d8 100%);
+  }
+}

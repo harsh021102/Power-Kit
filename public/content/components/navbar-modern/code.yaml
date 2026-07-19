@@ -1,0 +1,70 @@
+# PowerKit · Navbar Modern v2.0.1
+# 1) Add to App.OnStart:
+#    ClearCollect(colNavItems,
+#      {Label:"Home", Screen:'Home Screen'},
+#      {Label:"Orders", Screen:'Orders Screen'},
+#      {Label:"Reports", Screen:'Reports Screen'},
+#      {Label:"Settings", Screen:'Settings Screen'});
+# 2) Paste this YAML on your screen.
+- conNavbar:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      DropShadow: =DropShadow.Light
+      Height: =64
+      Width: =Parent.Width
+      X: =0
+      Y: =0
+    Children:
+      - lblBrand:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="⚡ PowerKit"
+            Color: =RGBA(3, 4, 94, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =17
+            Height: =64
+            Width: =180
+            X: =24
+            Y: =0
+            VerticalAlign: =VerticalAlign.Middle
+      - galNavItems:
+          Control: Gallery@2.15.0
+          Variant: horizontalGallery
+          Properties:
+            Items: =colNavItems
+            Height: =64
+            Width: =Parent.Width - 240
+            X: =220
+            Y: =0
+            TemplateSize: =140
+            TemplatePadding: =0
+            ShowScrollbar: =false
+          Children:
+            - lblNavItem:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Label
+                  Color: |-
+                    =If(App.ActiveScreen = ThisItem.Screen,
+                        RGBA(0, 119, 182, 1),
+                        RGBA(92, 108, 140, 1))
+                  FontWeight: |-
+                    =If(App.ActiveScreen = ThisItem.Screen,
+                        FontWeight.Semibold, FontWeight.Normal)
+                  Size: =14
+                  Height: =64
+                  Width: =Parent.TemplateWidth
+                  Align: =Align.Center
+                  VerticalAlign: =VerticalAlign.Middle
+                  OnSelect: =Navigate(ThisItem.Screen, ScreenTransition.Fade)
+            - recActiveBar:
+                Control: Rectangle@2.3.0
+                Properties:
+                  Fill: =RGBA(0, 180, 216, 1)
+                  Visible: =App.ActiveScreen = ThisItem.Screen
+                  Height: =3
+                  Width: =Parent.TemplateWidth - 48
+                  X: =24
+                  Y: =61

@@ -1,0 +1,136 @@
+# PowerKit · Login Form v1.3.2
+- conLogin:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      DropShadow: =DropShadow.Regular
+      RadiusBottomLeft: =16
+      RadiusBottomRight: =16
+      RadiusTopLeft: =16
+      RadiusTopRight: =16
+      Height: =420
+      Width: =400
+      X: =(Parent.Width - 400) / 2
+      Y: =(Parent.Height - 420) / 2
+    Children:
+      - lblLoginTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Welcome back"
+            Color: =RGBA(3, 4, 94, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =22
+            Height: =40
+            Width: =340
+            X: =30
+            Y: =32
+      - lblLoginSubtitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Sign in to continue"
+            Color: =RGBA(92, 108, 140, 1)
+            Size: =13
+            Height: =24
+            Width: =340
+            X: =30
+            Y: =72
+      - lblEmailCaption:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Email"
+            Color: =RGBA(10, 15, 60, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =12
+            Height: =20
+            Width: =340
+            X: =30
+            Y: =116
+      - txtEmail:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            HintText: ="you@company.com"
+            BorderColor: =RGBA(218, 233, 241, 1)
+            BorderThickness: =1
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Height: =44
+            Width: =340
+            X: =30
+            Y: =140
+      - lblPasswordCaption:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Password"
+            Color: =RGBA(10, 15, 60, 1)
+            FontWeight: =FontWeight.Semibold
+            Size: =12
+            Height: =20
+            Width: =340
+            X: =30
+            Y: =200
+      - txtPassword:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Mode: =TextMode.Password
+            HintText: ="••••••••"
+            BorderColor: =RGBA(218, 233, 241, 1)
+            BorderThickness: =1
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Height: =44
+            Width: =340
+            X: =30
+            Y: =224
+      - lblValidationHint:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              =If(!IsBlank(txtEmail.Text) && !IsMatch(txtEmail.Text, Match.Email),
+                  "Please enter a valid email address", "")
+            Color: =RGBA(220, 38, 38, 1)
+            Size: =11
+            Height: =20
+            Width: =340
+            X: =30
+            Y: =272
+      - btnSignIn:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Sign in"
+            Fill: =RGBA(0, 119, 182, 1)
+            HoverFill: =RGBA(0, 180, 216, 1)
+            DisabledFill: =RGBA(202, 240, 248, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledColor: =RGBA(92, 108, 140, 1)
+            BorderStyle: =BorderStyle.None
+            FontWeight: =FontWeight.Semibold
+            RadiusBottomLeft: =12
+            RadiusBottomRight: =12
+            RadiusTopLeft: =12
+            RadiusTopRight: =12
+            Height: =48
+            Width: =340
+            X: =30
+            Y: =304
+            DisplayMode: |-
+              =If(IsMatch(txtEmail.Text, Match.Email) && !IsBlank(txtPassword.Text),
+                  DisplayMode.Edit, DisplayMode.Disabled)
+            OnSelect: |-
+              =Notify("Signed in as " & txtEmail.Text, NotificationType.Success)
+      - lblForgot:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Forgot password?"
+            Color: =RGBA(0, 119, 182, 1)
+            Size: =12
+            Align: =Align.Center
+            Height: =24
+            Width: =340
+            X: =30
+            Y: =368
+            OnSelect: =Notify("Password reset flow", NotificationType.Information)

@@ -1,0 +1,62 @@
+# PowerKit · Header Basic v1.2.0
+# Paste into the tree view of Power Apps Studio (Ctrl+V on a screen).
+- conHeader:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      Fill: =RGBA(3, 4, 94, 1)
+      Height: =88
+      Width: =Parent.Width
+      X: =0
+      Y: =0
+    Children:
+      - imgLogo:
+          Control: Image@2.2.3
+          Properties:
+            Image: ='PowerKitLogo'
+            Height: =40
+            Width: =40
+            X: =24
+            Y: =24
+      - lblAppTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="PowerKit App"
+            Color: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Size: =18
+            Height: =40
+            Width: =300
+            X: =80
+            Y: =24
+            VerticalAlign: =VerticalAlign.Middle
+      - lblUserName:
+          Control: Label@2.5.1
+          Properties:
+            Text: =User().FullName
+            Color: =RGBA(202, 240, 248, 1)
+            Size: =13
+            Height: =40
+            Width: =220
+            X: =Parent.Width - 380
+            Y: =24
+            Align: =Align.Right
+            VerticalAlign: =VerticalAlign.Middle
+      - btnSignOut:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Sign out"
+            Fill: =RGBA(0, 119, 182, 1)
+            HoverFill: =RGBA(0, 180, 216, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            BorderStyle: =BorderStyle.None
+            Height: =40
+            Width: =120
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            X: =Parent.Width - 144
+            Y: =24
+            OnSelect: =Exit(true)

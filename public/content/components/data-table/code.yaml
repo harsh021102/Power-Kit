@@ -1,0 +1,158 @@
+# PowerKit · Data Table v2.1.0
+# Demo data (App.OnStart):
+#   ClearCollect(colOrders,
+#     {Ref:"ORD-1042", Customer:"Northwind", Status:"Shipped", Total:1250},
+#     {Ref:"ORD-1043", Customer:"Contoso",   Status:"Pending", Total:840},
+#     {Ref:"ORD-1044", Customer:"Fabrikam",  Status:"Shipped", Total:2310});
+- conTable:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      DropShadow: =DropShadow.Light
+      RadiusBottomLeft: =14
+      RadiusBottomRight: =14
+      RadiusTopLeft: =14
+      RadiusTopRight: =14
+      Height: =360
+      Width: =680
+      X: =40
+      Y: =40
+    Children:
+      - conTableHeader:
+          Control: GroupContainer@1.3.0
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(202, 240, 248, 0.45)
+            Height: =48
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+          Children:
+            - lblHdrRef:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="ORDER"
+                  Color: =RGBA(3, 4, 94, 1)
+                  FontWeight: =FontWeight.Semibold
+                  Size: =12
+                  Height: =48
+                  Width: =140
+                  X: =20
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+            - lblHdrCustomer:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="CUSTOMER"
+                  Color: =RGBA(3, 4, 94, 1)
+                  FontWeight: =FontWeight.Semibold
+                  Size: =12
+                  Height: =48
+                  Width: =220
+                  X: =180
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+            - lblHdrStatus:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="STATUS"
+                  Color: =RGBA(3, 4, 94, 1)
+                  FontWeight: =FontWeight.Semibold
+                  Size: =12
+                  Height: =48
+                  Width: =140
+                  X: =420
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+            - lblHdrTotal:
+                Control: Label@2.5.1
+                Properties:
+                  Text: ="TOTAL"
+                  Color: =RGBA(3, 4, 94, 1)
+                  FontWeight: =FontWeight.Semibold
+                  Size: =12
+                  Align: =Align.Right
+                  Height: =48
+                  Width: =100
+                  X: =560
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+      - galRows:
+          Control: Gallery@2.15.0
+          Variant: verticalGallery
+          Properties:
+            Items: =colOrders
+            Height: =Parent.Height - 48
+            Width: =Parent.Width
+            X: =0
+            Y: =48
+            TemplateSize: =52
+            TemplatePadding: =0
+          Children:
+            - recRowBg:
+                Control: Rectangle@2.3.0
+                Properties:
+                  Fill: |-
+                    =If(gblSelectedRow.Ref = ThisItem.Ref,
+                        RGBA(0, 180, 216, 0.15),
+                        If(Mod(ThisItem.RowIndex, 2) = 0,
+                           RGBA(248, 251, 253, 1),
+                           RGBA(255, 255, 255, 1)))
+                  Height: =52
+                  Width: =Parent.TemplateWidth
+                  X: =0
+                  Y: =0
+                  OnSelect: =Set(gblSelectedRow, ThisItem)
+            - lblRowRef:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Ref
+                  Color: =RGBA(0, 119, 182, 1)
+                  FontWeight: =FontWeight.Semibold
+                  Size: =13
+                  Height: =52
+                  Width: =140
+                  X: =20
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+                  OnSelect: =Set(gblSelectedRow, ThisItem)
+            - lblRowCustomer:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Customer
+                  Color: =RGBA(10, 15, 60, 1)
+                  Size: =13
+                  Height: =52
+                  Width: =220
+                  X: =180
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+                  OnSelect: =Set(gblSelectedRow, ThisItem)
+            - lblRowStatus:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Status
+                  Color: |-
+                    =If(ThisItem.Status = "Shipped",
+                        RGBA(22, 163, 74, 1), RGBA(92, 108, 140, 1))
+                  Size: =13
+                  Height: =52
+                  Width: =140
+                  X: =420
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+                  OnSelect: =Set(gblSelectedRow, ThisItem)
+            - lblRowTotal:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =Text(ThisItem.Total, "$#,##0")
+                  Color: =RGBA(10, 15, 60, 1)
+                  Size: =13
+                  Align: =Align.Right
+                  Height: =52
+                  Width: =100
+                  X: =560
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+                  OnSelect: =Set(gblSelectedRow, ThisItem)

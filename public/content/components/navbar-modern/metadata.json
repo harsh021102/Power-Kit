@@ -1,0 +1,26 @@
+{
+  "id": "navbar-modern",
+  "title": "Navbar Modern",
+  "category": "navigation",
+  "description": "Horizontal navigation bar with active-state highlighting driven by a single collection.",
+  "tags": ["navbar", "menu", "collection"],
+  "version": "2.0.1",
+  "author": "PowerKit Team",
+  "updated": "2026-06-25",
+  "dependencies": ["Power Apps modern controls", "OnStart collection (colNavItems)"],
+  "preview": "preview.svg",
+  "assets": [
+    { "file": "assets.zip", "label": "Component bundle (YAML + docs)", "size": "3 KB", "type": "zip" },
+    { "file": "code.yaml", "label": "YAML source only", "size": "2 KB", "type": "yaml" }
+  ],
+  "faq": [
+    {
+      "q": "How do I add or remove menu items?",
+      "a": "Edit the colNavItems collection in App.OnStart — the gallery renders whatever the collection contains. No control changes needed."
+    },
+    {
+      "q": "How does the active state work?",
+      "a": "Each item compares its Screen field with App.ActiveScreen. The underline and text color react automatically after navigation."
+    }
+  ]
+}

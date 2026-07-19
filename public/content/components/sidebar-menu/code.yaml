@@ -1,0 +1,80 @@
+# PowerKit · Sidebar Menu v1.4.0
+# 1) App.OnStart:
+#    ClearCollect(colMenu,
+#      {Label:"Dashboard", Icon:Icon.Home, Screen:'Home Screen'},
+#      {Label:"Tasks", Icon:Icon.CheckBadge, Screen:'Tasks Screen'},
+#      {Label:"People", Icon:Icon.People, Screen:'People Screen'});
+# 2) Screen.OnVisible:  UpdateContext({locSidebarOpen: true})
+- conSidebar:
+    Control: GroupContainer@1.3.0
+    Variant: ManualLayout
+    Properties:
+      Fill: =RGBA(3, 4, 94, 1)
+      Height: =Parent.Height
+      Width: =If(locSidebarOpen, 240, 72)
+      X: =0
+      Y: =0
+    Children:
+      - btnToggle:
+          Control: Classic/Icon@2.5.0
+          Variant: HamburgerMenu
+          Properties:
+            Icon: =Icon.HamburgerMenu
+            Color: =RGBA(202, 240, 248, 1)
+            Height: =40
+            Width: =40
+            X: =16
+            Y: =16
+            OnSelect: =UpdateContext({locSidebarOpen: !locSidebarOpen})
+      - galMenu:
+          Control: Gallery@2.15.0
+          Variant: verticalGallery
+          Properties:
+            Items: =colMenu
+            Height: =Parent.Height - 80
+            Width: =Parent.Width
+            X: =0
+            Y: =72
+            TemplateSize: =56
+            TemplatePadding: =0
+            ShowScrollbar: =false
+          Children:
+            - recSelected:
+                Control: Rectangle@2.3.0
+                Properties:
+                  Fill: =RGBA(0, 119, 182, 1)
+                  Visible: =App.ActiveScreen = ThisItem.Screen
+                  Height: =48
+                  Width: =Parent.TemplateWidth - 16
+                  X: =8
+                  Y: =4
+              # Rounded selection pill behind the active item
+            - icoMenu:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  Icon: =ThisItem.Icon
+                  Color: |-
+                    =If(App.ActiveScreen = ThisItem.Screen,
+                        RGBA(255, 255, 255, 1),
+                        RGBA(144, 224, 239, 1))
+                  Height: =24
+                  Width: =24
+                  X: =24
+                  Y: =16
+                  OnSelect: =Navigate(ThisItem.Screen, ScreenTransition.None)
+            - lblMenu:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Label
+                  Color: |-
+                    =If(App.ActiveScreen = ThisItem.Screen,
+                        RGBA(255, 255, 255, 1),
+                        RGBA(144, 224, 239, 1))
+                  Size: =14
+                  Visible: =locSidebarOpen
+                  Height: =56
+                  Width: =150
+                  X: =64
+                  Y: =0
+                  VerticalAlign: =VerticalAlign.Middle
+                  OnSelect: =Navigate(ThisItem.Screen, ScreenTransition.None)

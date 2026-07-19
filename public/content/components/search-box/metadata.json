@@ -1,0 +1,26 @@
+{
+  "id": "search-box",
+  "title": "Search Box",
+  "category": "inputs",
+  "description": "Debounced search input with a clear button and result-count label, ready to wire to any gallery.",
+  "tags": ["search", "input", "filter"],
+  "version": "1.0.1",
+  "author": "PowerKit Team",
+  "updated": "2026-05-12",
+  "dependencies": ["Power Apps modern controls"],
+  "preview": "preview.svg",
+  "assets": [
+    { "file": "assets.zip", "label": "Component bundle (YAML + docs)", "size": "2 KB", "type": "zip" },
+    { "file": "code.yaml", "label": "YAML source only", "size": "2 KB", "type": "yaml" }
+  ],
+  "faq": [
+    {
+      "q": "How do I connect it to my gallery?",
+      "a": "Filter your gallery with the input's text: Filter(Products, txtSearch.Text in Title). The DelayOutput property already debounces typing."
+    },
+    {
+      "q": "What does the clear button do?",
+      "a": "icoClear resets the input via the Reset() function and only appears while there is text to clear."
+    }
+  ]
+}

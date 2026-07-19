@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#CAF0F8"/><stop offset="1" stop-color="#90E0EF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="130" y="180" width="260" height="140" rx="14" fill="#fff" stroke="#DAE9F1"/>
+  <text x="150" y="212" fill="#5C6C8C" font-size="12" font-weight="600">Total revenue</text>
+  <text x="150" y="252" fill="#03045E" font-size="30" font-weight="700">$128,450</text>
+  <text x="150" y="292" fill="#16A34A" font-size="12">▲ 12.4% vs last month</text>
+  <rect x="410" y="180" width="260" height="140" rx="14" fill="#fff" stroke="#DAE9F1"/>
+  <text x="430" y="212" fill="#5C6C8C" font-size="12" font-weight="600">Open tickets</text>
+  <text x="430" y="252" fill="#03045E" font-size="30" font-weight="700">42</text>
+  <text x="430" y="292" fill="#DC2626" font-size="12">▼ 3.1% vs last month</text>
+</svg>

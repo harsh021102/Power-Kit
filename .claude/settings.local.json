@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install --legacy-peer-deps)",
+      "PowerShell($base = \"C:\\\\Users\\\\harsh.pratapsingh\\\\Downloads\\\\PowerKit\\\\public\\\\content\\\\components\"; Get-ChildItem $base -Directory | ForEach-Object { $zip = Join-Path $_.FullName \"assets.zip\"; if \\(Test-Path $zip\\) { Remove-Item $zip -Force }; Compress-Archive -Path \\(Join-Path $_.FullName \"code.yaml\"\\), \\(Join-Path $_.FullName \"README.md\"\\), \\(Join-Path $_.FullName \"preview.svg\"\\) -DestinationPath $zip }; Get-ChildItem $base -Recurse -Filter assets.zip | Select-Object FullName, Length)",
+      "PowerShell(npm run build)"
+    ]
+  }
+}

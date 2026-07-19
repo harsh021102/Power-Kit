@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "updated": "2026-07-01",
+  "components": [
+    {
+      "id": "header-basic",
+      "title": "Header Basic",
+      "category": "navigation",
+      "description": "Clean app header with logo, title and a sign-out action — the standard top bar for any canvas app.",
+      "tags": ["header", "layout", "responsive"],
+      "version": "1.2.0",
+      "updated": "2026-06-18",
+      "popularity": 98,
+      "preview": "/content/components/header-basic/preview.svg"
+    },
+    {
+      "id": "navbar-modern",
+      "title": "Navbar Modern",
+      "category": "navigation",
+      "description": "Horizontal navigation bar with active-state highlighting driven by a single collection.",
+      "tags": ["navbar", "menu", "collection"],
+      "version": "2.0.1",
+      "updated": "2026-06-25",
+      "popularity": 91,
+      "preview": "/content/components/navbar-modern/preview.svg"
+    },
+    {
+      "id": "sidebar-menu",
+      "title": "Sidebar Menu",
+      "category": "navigation",
+      "description": "Collapsible vertical navigation rail with icons, labels and a selected-item indicator.",
+      "tags": ["sidebar", "menu", "collapsible"],
+      "version": "1.4.0",
+      "updated": "2026-05-30",
+      "popularity": 76,
+      "preview": "/content/components/sidebar-menu/preview.svg"
+    },
+    {
+      "id": "button-primary",
+      "title": "Primary Button",
+      "category": "buttons",
+      "description": "Accessible primary action button with hover, pressed and disabled states pre-wired.",
+      "tags": ["button", "cta", "states"],
+      "version": "1.1.0",
+      "updated": "2026-06-02",
+      "popularity": 95,
+      "preview": "/content/components/button-primary/preview.svg"
+    },
+    {
+      "id": "login-form",
+      "title": "Login Form",
+      "category": "forms",
+      "description": "Centered sign-in card with email and password inputs, validation hints and a submit action.",
+      "tags": ["form", "auth", "validation"],
+      "version": "1.3.2",
+      "updated": "2026-06-28",
+      "popularity": 89,
+      "preview": "/content/components/login-form/preview.svg"
+    },
+    {
+      "id": "stat-card",
+      "title": "Stat Card",
+      "category": "cards",
+      "description": "KPI tile showing a metric, delta indicator and label — ideal for dashboard headers.",
+      "tags": ["kpi", "dashboard", "metric"],
+      "version": "1.0.3",
+      "updated": "2026-04-22",
+      "popularity": 83,
+      "preview": "/content/components/stat-card/preview.svg"
+    },
+    {
+      "id": "data-table",
+      "title": "Data Table",
+      "category": "data",
+      "description": "Gallery-based data table with a sticky header row, zebra striping and row selection.",
+      "tags": ["table", "gallery", "grid"],
+      "version": "2.1.0",
+      "updated": "2026-07-01",
+      "popularity": 87,
+      "preview": "/content/components/data-table/preview.svg"
+    },
+    {
+      "id": "search-box",
+      "title": "Search Box",
+      "category": "inputs",
+      "description": "Debounced search input with a clear button and result-count label, ready to wire to any gallery.",
+      "tags": ["search", "input", "filter"],
+      "version": "1.0.1",
+      "updated": "2026-05-12",
+      "popularity": 71,
+      "preview": "/content/components/search-box/preview.svg"
+    }
+  ]
+}

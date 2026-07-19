@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#90E0EF"/><stop offset="1" stop-color="#CAF0F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="60" y="160" width="680" height="180" rx="20" fill="#F8FBFD" stroke="#DAE9F1"/>
+  <rect x="60" y="160" width="680" height="64" rx="20" fill="#fff"/>
+  <rect x="60" y="200" width="680" height="24" fill="#fff"/>
+  <text x="88" y="199" fill="#03045E" font-size="17" font-weight="700">⚡ PowerKit</text>
+  <text x="300" y="198" fill="#0077B6" font-size="14" font-weight="600">Home</text>
+  <rect x="292" y="212" width="52" height="3" rx="1.5" fill="#00B4D8"/>
+  <text x="400" y="198" fill="#5C6C8C" font-size="14">Orders</text>
+  <text x="500" y="198" fill="#5C6C8C" font-size="14">Reports</text>
+  <text x="600" y="198" fill="#5C6C8C" font-size="14">Settings</text>
+  <rect x="88" y="252" width="280" height="14" rx="7" fill="#DAE9F1"/>
+  <rect x="88" y="282" width="500" height="10" rx="5" fill="#E8F3F8"/>
+  <rect x="88" y="302" width="440" height="10" rx="5" fill="#E8F3F8"/>
+</svg>

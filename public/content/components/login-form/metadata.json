@@ -1,0 +1,26 @@
+{
+  "id": "login-form",
+  "title": "Login Form",
+  "category": "forms",
+  "description": "Centered sign-in card with email and password inputs, validation hints and a submit action.",
+  "tags": ["form", "auth", "validation"],
+  "version": "1.3.2",
+  "author": "PowerKit Team",
+  "updated": "2026-06-28",
+  "dependencies": ["Power Apps modern controls"],
+  "preview": "preview.svg",
+  "assets": [
+    { "file": "assets.zip", "label": "Component bundle (YAML + docs)", "size": "3 KB", "type": "zip" },
+    { "file": "code.yaml", "label": "YAML source only", "size": "3 KB", "type": "yaml" }
+  ],
+  "faq": [
+    {
+      "q": "Does this actually authenticate users?",
+      "a": "No — Power Apps users are already authenticated by Microsoft Entra. This form is for app-level PINs, kiosk flows, or collecting credentials for an external API via a custom connector."
+    },
+    {
+      "q": "How is the email validated?",
+      "a": "The submit button is disabled until IsMatch(txtEmail.Text, Match.Email) passes and the password is non-blank. The hint label explains what's missing."
+    }
+  ]
+}

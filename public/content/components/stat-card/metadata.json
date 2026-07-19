@@ -1,0 +1,26 @@
+{
+  "id": "stat-card",
+  "title": "Stat Card",
+  "category": "cards",
+  "description": "KPI tile showing a metric, delta indicator and label — ideal for dashboard headers.",
+  "tags": ["kpi", "dashboard", "metric"],
+  "version": "1.0.3",
+  "author": "PowerKit Team",
+  "updated": "2026-04-22",
+  "dependencies": ["Power Apps modern controls"],
+  "preview": "preview.svg",
+  "assets": [
+    { "file": "assets.zip", "label": "Component bundle (YAML + docs)", "size": "2 KB", "type": "zip" },
+    { "file": "code.yaml", "label": "YAML source only", "size": "2 KB", "type": "yaml" }
+  ],
+  "faq": [
+    {
+      "q": "How do I bind the metric to real data?",
+      "a": "Replace the Text of lblStatValue with your aggregate, e.g. Text(CountRows(Orders), \"#,##0\") or Text(Sum(Sales, Amount), \"$#,##0\")."
+    },
+    {
+      "q": "How does the delta arrow flip?",
+      "a": "lblStatDelta reads a locDelta variable — positive shows ▲ in green, negative shows ▼ in red. Set locDelta from your own comparison."
+    }
+  ]
+}

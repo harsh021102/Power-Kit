@@ -1,0 +1,26 @@
+{
+  "id": "button-primary",
+  "title": "Primary Button",
+  "category": "buttons",
+  "description": "Accessible primary action button with hover, pressed and disabled states pre-wired.",
+  "tags": ["button", "cta", "states"],
+  "version": "1.1.0",
+  "author": "PowerKit Team",
+  "updated": "2026-06-02",
+  "dependencies": ["Power Apps modern controls"],
+  "preview": "preview.svg",
+  "assets": [
+    { "file": "assets.zip", "label": "Component bundle (YAML + docs)", "size": "2 KB", "type": "zip" },
+    { "file": "code.yaml", "label": "YAML source only", "size": "1 KB", "type": "yaml" }
+  ],
+  "faq": [
+    {
+      "q": "How do I wire the disabled state?",
+      "a": "Set DisplayMode to a formula, e.g. If(IsBlank(txtName.Text), DisplayMode.Disabled, DisplayMode.Edit). The disabled fill is already styled."
+    },
+    {
+      "q": "Why a classic button instead of the modern Button control?",
+      "a": "The classic control exposes per-corner radius and hover fills, which makes the rounded style portable across tenants without modern theming."
+    }
+  ]
+}

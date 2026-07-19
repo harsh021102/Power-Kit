@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#90E0EF"/><stop offset="1" stop-color="#CAF0F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="250" y="60" width="300" height="380" rx="16" fill="#fff" stroke="#DAE9F1"/>
+  <text x="280" y="112" fill="#03045E" font-size="20" font-weight="700">Welcome back</text>
+  <text x="280" y="136" fill="#5C6C8C" font-size="12">Sign in to continue</text>
+  <text x="280" y="172" fill="#0A0F3C" font-size="11" font-weight="600">Email</text>
+  <rect x="280" y="180" width="240" height="40" rx="10" fill="#F8FBFD" stroke="#DAE9F1"/>
+  <text x="292" y="205" fill="#9AABC4" font-size="12">you@company.com</text>
+  <text x="280" y="248" fill="#0A0F3C" font-size="11" font-weight="600">Password</text>
+  <rect x="280" y="256" width="240" height="40" rx="10" fill="#F8FBFD" stroke="#DAE9F1"/>
+  <text x="292" y="281" fill="#9AABC4" font-size="14">••••••••</text>
+  <rect x="280" y="320" width="240" height="44" rx="12" fill="#0077B6"/>
+  <text x="400" y="347" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">Sign in</text>
+  <text x="400" y="396" fill="#0077B6" font-size="11" text-anchor="middle">Forgot password?</text>
+</svg>
